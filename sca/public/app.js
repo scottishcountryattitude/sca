@@ -12,9 +12,10 @@ const defaultProducts = {
   daily: [],
   military: [],
   ufo: [],
+  outdoors: [],
   beasties: [],
 };
-const COLLECTION_KEYS = ['quotes','born','pets','daily','military','ufo','beasties'];
+const COLLECTION_KEYS = ['quotes','born','pets','daily','military','ufo','outdoors','beasties'];
 const catalogs = {};
 COLLECTION_KEYS.forEach(key=>{ catalogs[key] = defaultProducts[key].slice(); });
 let shopSettings = {town:'', collectionMiles:10, collectionOn:false, email:'scottishcountryattitude@outlook.com', complaintsEmail:'scottishcountryattitude@gmail.com', whatsapp:''};
@@ -272,6 +273,7 @@ function renderGrids(){
   grid('dailyGrid','daily','New sarcastic quotes coming soon.');
   grid('militaryGrid','military','New military designs coming soon. Got your own photo or artwork? Upload it below.');
   grid('ufoGrid','ufo','New UFO designs coming soon.');
+  grid('outdoorsGrid','outdoors','New outdoors designs coming soon.');
   grid('beastiesGrid','beasties','The Pair o\' Beasties characters are on their way.');
   renderPetsBag();
 }
@@ -451,7 +453,7 @@ function addDesign(collectionKey, evt){
    then a combination, then one of THAT page's designs, then the size / colour for each piece.
    The standard list below must match the server (tests/shop.test.mjs checks it). The owner can change the
    list from Admin > "Edit gift sets"; the changed list comes from the server in applyShop(). */
-const GIFT_PAGES = ['quotes','born','pets','daily','military','ufo','beasties'];
+const GIFT_PAGES = ['quotes','born','pets','daily','military','ufo','outdoors','beasties'];
 const GIFT_ORDER = ['mug','bag','cap','tee','hoodie'];
 const giftPieceLabel = p => ({mug:'Mug', bag:'Bag', cap:'Cap', tee:'T-Shirt', hoodie:'Hoodie'})[p];
 const giftNameLabel = p => ({mug:'Mug', bag:'Bag', cap:'Cap', tee:'T-shirt', hoodie:'Hoodie'})[p];
@@ -480,7 +482,7 @@ const defaultGiftSets = [
 ];
 let giftSets = defaultGiftSets.map(g=>({id:g.id, pieces:g.pieces.slice()}));
 /* what each page's box is currently showing: {count, setId, design, pieces:{mug:{...}, ...}} */
-const giftUI = {quotes:{}, born:{}, pets:{}, daily:{}, military:{}, ufo:{}, beasties:{}};
+const giftUI = {quotes:{}, born:{}, pets:{}, daily:{}, military:{}, ufo:{}, outdoors:{}, beasties:{}};
 const GIFT_COUNT_LABELS = {2:'2 item gift set', 3:'3 item gift set', 4:'4 item gift set', 5:'5 item gift set (full set)'};
 
 function currentGiftSet(key){
@@ -1238,7 +1240,7 @@ buildStarInput('starsProduct');
 
 
 /* ---------------- main menu: Shop dropdown, phone menu, home-page reviews ---------------- */
-const SHOP_PAGES = ['quotes','borncollection','pets','dailyquotes','military','ufo','beasties'];
+const SHOP_PAGES = ['quotes','borncollection','pets','dailyquotes','military','ufo','outdoors','beasties'];
 function markMenu(page){
   document.querySelectorAll('#tabs [data-page]').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
   const sb = document.querySelector('#shopMenu .dd-btn');
@@ -1296,6 +1298,7 @@ const PAGE_ROUTES = [
   { page: "dailyquotes", path: "/sarcastic-quotes", collection: "daily" },
   { page: "military", path: "/military", collection: "military" },
   { page: "ufo", path: "/ufo", collection: "ufo" },
+  { page: "outdoors", path: "/scottish-outdoors", collection: "outdoors" },
   { page: "beasties", path: "/pair-o-beasties", collection: "beasties" },
   { page: "studio", path: "/design-your-own" },
   { page: "reviews", path: "/reviews" },
@@ -1322,6 +1325,8 @@ const PAGE_META = {
     "Designs for serving and former soldiers and their families on mugs, T-shirts and hoodies, or upload your own photo. Made to order in Scotland."],
   ufo: ["UFO & UAP T-shirts, Hoodies and Mugs | Scottish Country Attitude",
     "Flying saucers, strange lights and UAP designs on T-shirts, hoodies, caps, mugs and bags for sky watchers. Made to order in Scotland."],
+  outdoors: ["Scottish Outdoors T-shirts & Hoodies | Hiking, Cycling & Road Life | Scottish Country Attitude",
+    "Glen Etive, the Cairngorms and the Three Peaks: hiking, cycling, camping and Scottish road life designs on T-shirts, hoodies, caps, mugs and bags. Made to order in Scotland."],
   beasties: ["Pair o' Beasties T-shirts, Mugs & Gifts | Scottish Country Attitude",
     "The Pair o' Beasties characters, cartoon animals in tartan bunnets with Scottish attitude, on T-shirts, hoodies, mugs, caps and bags. Made to order in Scotland."],
   studio: ["Design Your Own T-shirt, Hoodie or Mug | Hen & Stag Dos | Scottish Country Attitude",

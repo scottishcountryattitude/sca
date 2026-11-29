@@ -50,6 +50,7 @@
           <button type="button" data-page="dailyquotes">Sarcastic Quotes</button>
           <button type="button" data-page="military">Military</button>
           <button type="button" data-page="ufo">UFO &amp; UAP</button>
+          <button type="button" data-page="outdoors">Scottish Outdoors</button>
           <button type="button" data-page="beasties">Pair o' Beasties</button>
         </div>
       </div>
@@ -140,6 +141,10 @@
       <a class="coll" href="/ufo" onclick="showPage('ufo');return false;">
         <div class="swatch img" id="card-ufo"></div>
         <div class="coll-body"><h3>UFO &amp; UAP</h3><p>Flying saucers and strange lights for sky watchers.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/scottish-outdoors" onclick="showPage('outdoors');return false;">
+        <div class="swatch img" id="card-outdoors"></div>
+        <div class="coll-body"><span class="new-tag">New</span><h3>Scottish Outdoors</h3><p>Hiking, cycling, camping and road life, from Glen Etive to the Cairngorms.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
       </a>
       <a class="coll wide" href="/pair-o-beasties" onclick="showPage('beasties');return false;">
         <div class="swatch img" id="card-beasties"></div>
@@ -272,6 +277,22 @@
     </div>
     <div class="giftset giftbox" id="giftBox-ufo"></div>
     <div class="grid" id="ufoGrid"></div>
+  </section>
+
+  <!-- SCOTTISH OUTDOORS -->
+  <section class="page" id="page-outdoors">
+    <div class="section-head" style="margin-top:26px;">
+      <div><h2>Scottish Outdoors</h2><p>For hikers, cyclists, campers and everyone who loves the open road. Glen Etive, the Cairngorms, the Three Peaks and Scottish road life, on T-shirts, hoodies, caps, mugs and bags. Tap a design to see it bigger.</p></div>
+    </div>
+    <div class="admin-strip">
+      <span>Admin: add a new outdoors design</span>
+      <label class="add-btn" style="cursor:pointer;">
+        Upload design
+        <input type="file" accept="image/*" style="display:none" onchange="addDesign('outdoors', event)">
+      </label>
+    </div>
+    <div class="giftset giftbox" id="giftBox-outdoors"></div>
+    <div class="grid" id="outdoorsGrid"></div>
   </section>
 
   <!-- PAIR O' BEASTIES -->
@@ -680,6 +701,7 @@
       <a href="/sarcastic-quotes" onclick="showPage('dailyquotes');return false;">Sarcastic Quotes</a>
       <a href="/military" onclick="showPage('military');return false;">Military</a>
       <a href="/ufo" onclick="showPage('ufo');return false;">UFO &amp; UAP</a>
+      <a href="/scottish-outdoors" onclick="showPage('outdoors');return false;">Scottish Outdoors</a>
       <a href="/pair-o-beasties" onclick="showPage('beasties');return false;">Pair o' Beasties</a>
       <a href="/design-your-own" onclick="showPage('studio');return false;">Design Your Own</a>
     </nav>

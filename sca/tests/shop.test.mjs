@@ -138,7 +138,8 @@ test("page addresses match the website and the Netlify redirects", () => {
   }
 });
 
-const sample = { ...DEFAULT_CATALOG, quotes: [{ id: "q1", name: "Boots & Beer", desc: "Cowboy boots", price: 15, img: "/api/img/q1" }] };
+// Just one design with a picture, plus the pets designs that have none (built-in designs left out).
+const sample = { pets: DEFAULT_CATALOG.pets.filter((d) => !d.img), quotes: [{ id: "q1", name: "Boots & Beer", desc: "Cowboy boots", price: 15, img: "/api/img/q1" }] };
 
 test("sitemap lists every page and the design images", () => {
   const xml = sitemapXml(sample, "2026-12-02");
@@ -154,4 +155,44 @@ test("merchant feed lists each design as tee, hoodie, mug and cap at the real pr
   assert.ok(xml.includes("<title>Boots &amp; Beer T-shirt</title>"));
   assert.ok(xml.includes("<link>https://scottishcountryattitude.co.uk/country-quotes?design=q1</link>"));
   assert.ok(!xml.includes("p1-tee"), "designs without an image are left out");
+});
+
+test("the full feed includes the built-in designs with their descriptions", () => {
+  const xml = feedXml(DEFAULT_CATALOG, DEFAULT_PRICES, POSTAGE);
+  assert.ok(xml.includes("<g:id>sca-they-came-for-the-coos-tee</g:id>"));
+  assert.ok(xml.includes("<link>https://scottishcountryattitude.co.uk/scottish-outdoors?design=sca-glen-etive-hikers-badge</link>"));
+});
+
+test("built-in designs: every picture exists, ids are unique, and each has a description for Google", async () => {
+  const { BUILT_IN_DESIGNS } = await import("../netlify/lib/designs.mjs");
+  const all = Object.values(BUILT_IN_DESIGNS).flat();
+  assert.ok(all.length > 0);
+  assert.equal(new Set(all.map((d) => d.id)).size, all.length);
+  for (const d of all) {
+    assert.ok(fs.existsSync("public" + d.img), d.img);
+    assert.ok(d.name && d.desc && d.desc.length > 20, d.id);
+  }
+});
+
+test("saved designs come first, new built-in designs are added, deleted ones stay deleted", async () => {
+  const { mergeCatalog, isBuiltInDesign } = await import("../netlify/lib/shop.mjs");
+  const { BUILT_IN_DESIGNS } = await import("../netlify/lib/designs.mjs");
+  const first = BUILT_IN_DESIGNS.ufo[0], second = BUILT_IN_DESIGNS.ufo[1];
+  const mine = { id: "own123", name: "My upload", price: 18.99, img: "/api/img/own123" };
+  const m = mergeCatalog({ ufo: [mine], hiddenBuiltIns: [second.id] });
+  assert.equal(m.ufo[0].id, "own123");
+  assert.ok(m.ufo.some((d) => d.id === first.id));
+  assert.ok(!m.ufo.some((d) => d.id === second.id));
+  assert.ok(isBuiltInDesign(first.id) && !isBuiltInDesign("own123"));
+  assert.equal(mergeCatalog({}).outdoors.length, BUILT_IN_DESIGNS.outdoors.length);
+});
+
+test("every shop page is wired up in the site, the sitemap and the redirects", () => {
+  const app = fs.readFileSync("public/app.js", "utf8"), html = fs.readFileSync("public/index.html", "utf8");
+  const toml = fs.readFileSync("netlify.toml", "utf8");
+  for (const k of ["quotes", "born", "pets", "daily", "military", "ufo", "outdoors", "beasties"]) {
+    assert.ok(html.includes(`id="${k}Grid"`), k + " grid");
+    assert.ok(app.includes(`'${k}'`), k + " in app.js");
+  }
+  assert.ok(toml.includes('from = "/scottish-outdoors"'));
 });
