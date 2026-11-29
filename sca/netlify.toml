@@ -53,6 +53,11 @@
   status = 200
 
 [[redirects]]
+  from = "/pair-o-beasties"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/design-your-own"
   to = "/index.html"
   status = 200
@@ -67,3 +72,33 @@
   to = "/index.html"
   status = 200
 
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/apps"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/delivery"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/returns"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200

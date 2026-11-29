@@ -14,14 +14,21 @@ export const PAGE_ROUTES = [
   { page: "dailyquotes", path: "/sarcastic-quotes", collection: "daily" },
   { page: "military", path: "/military", collection: "military" },
   { page: "ufo", path: "/ufo", collection: "ufo" },
+  { page: "beasties", path: "/pair-o-beasties", collection: "beasties" },
   { page: "studio", path: "/design-your-own" },
   { page: "reviews", path: "/reviews" },
   { page: "contact", path: "/contact" },
+  { page: "about", path: "/about" },
+  { page: "apps", path: "/apps" },
+  { page: "delivery", path: "/delivery" },
+  { page: "returns", path: "/returns" },
+  { page: "privacy", path: "/privacy" },
+  { page: "terms", path: "/terms" },
 ];
 
 const COLLECTION_LABEL = {
   quotes: "Country Quotes", born: "Born Here Live Here Ride Here", pets: "Scottish Pets Wae Country Attitude",
-  daily: "Sarcastic Quotes", military: "Military", ufo: "UFO & UAP",
+  daily: "Sarcastic Quotes", military: "Military", ufo: "UFO & UAP", beasties: "Pair o' Beasties",
 };
 
 export const esc = (s) => String(s ?? "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));

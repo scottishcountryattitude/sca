@@ -12,8 +12,9 @@ const defaultProducts = {
   daily: [],
   military: [],
   ufo: [],
+  beasties: [],
 };
-const COLLECTION_KEYS = ['quotes','born','pets','daily','military','ufo'];
+const COLLECTION_KEYS = ['quotes','born','pets','daily','military','ufo','beasties'];
 const catalogs = {};
 COLLECTION_KEYS.forEach(key=>{ catalogs[key] = defaultProducts[key].slice(); });
 let shopSettings = {town:'', collectionMiles:10, collectionOn:false, email:'scottishcountryattitude@outlook.com', complaintsEmail:'scottishcountryattitude@gmail.com', whatsapp:''};
@@ -271,6 +272,7 @@ function renderGrids(){
   grid('dailyGrid','daily','New sarcastic quotes coming soon.');
   grid('militaryGrid','military','New military designs coming soon. Got your own photo or artwork? Upload it below.');
   grid('ufoGrid','ufo','New UFO designs coming soon.');
+  grid('beastiesGrid','beasties','The Pair o\' Beasties characters are on their way.');
   renderPetsBag();
 }
 
@@ -449,7 +451,7 @@ function addDesign(collectionKey, evt){
    then a combination, then one of THAT page's designs, then the size / colour for each piece.
    The standard list below must match the server (tests/shop.test.mjs checks it). The owner can change the
    list from Admin > "Edit gift sets"; the changed list comes from the server in applyShop(). */
-const GIFT_PAGES = ['quotes','born','pets','daily','military','ufo'];
+const GIFT_PAGES = ['quotes','born','pets','daily','military','ufo','beasties'];
 const GIFT_ORDER = ['mug','bag','cap','tee','hoodie'];
 const giftPieceLabel = p => ({mug:'Mug', bag:'Bag', cap:'Cap', tee:'T-Shirt', hoodie:'Hoodie'})[p];
 const giftNameLabel = p => ({mug:'Mug', bag:'Bag', cap:'Cap', tee:'T-shirt', hoodie:'Hoodie'})[p];
@@ -478,7 +480,7 @@ const defaultGiftSets = [
 ];
 let giftSets = defaultGiftSets.map(g=>({id:g.id, pieces:g.pieces.slice()}));
 /* what each page's box is currently showing: {count, setId, design, pieces:{mug:{...}, ...}} */
-const giftUI = {quotes:{}, born:{}, pets:{}, daily:{}, military:{}, ufo:{}};
+const giftUI = {quotes:{}, born:{}, pets:{}, daily:{}, military:{}, ufo:{}, beasties:{}};
 const GIFT_COUNT_LABELS = {2:'2 item gift set', 3:'3 item gift set', 4:'4 item gift set', 5:'5 item gift set (full set)'};
 
 function currentGiftSet(key){
@@ -1206,6 +1208,7 @@ function renderReviews(){
   const sum = document.getElementById('revSummary');
   const list = document.getElementById('revList');
   if(!sum || !list) return;
+  renderHomeReviews();
   if(!reviews.length){
     sum.innerHTML = '';
     list.innerHTML = '<p class="empty-note">No reviews yet — be the first to leave one.</p>';
@@ -1233,6 +1236,56 @@ function renderReviews(){
 buildStarInput('starsExperience');
 buildStarInput('starsProduct');
 
+
+/* ---------------- main menu: Shop dropdown, phone menu, home-page reviews ---------------- */
+const SHOP_PAGES = ['quotes','borncollection','pets','dailyquotes','military','ufo','beasties'];
+function markMenu(page){
+  document.querySelectorAll('#tabs [data-page]').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  const sb = document.querySelector('#shopMenu .dd-btn');
+  if(sb) sb.classList.toggle('active', SHOP_PAGES.includes(page));
+  closeMenus();
+}
+function closeMenus(){
+  const dd = document.getElementById('shopMenu'); if(dd){ dd.classList.remove('open'); dd.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }
+  const h = document.getElementById('siteHeader'); if(h) h.classList.remove('menu-open');
+  const mb = document.getElementById('menuBtn'); if(mb) mb.setAttribute('aria-expanded','false');
+}
+function toggleShopMenu(e){
+  e.stopPropagation();
+  if(window.matchMedia('(max-width: 980px)').matches) return; // on phones the shop list is always open inside the menu
+  const dd = document.getElementById('shopMenu');
+  const open = !dd.classList.contains('open');
+  dd.classList.toggle('open', open);
+  dd.querySelector('.dd-btn').setAttribute('aria-expanded', String(open));
+}
+function toggleMainMenu(){
+  const h = document.getElementById('siteHeader');
+  const open = !h.classList.contains('menu-open');
+  h.classList.toggle('menu-open', open);
+  document.getElementById('menuBtn').setAttribute('aria-expanded', String(open));
+}
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-page]');
+  if(b){ e.preventDefault(); showPage(b.dataset.page); }
+});
+document.addEventListener('click', e=>{
+  const dd = document.getElementById('shopMenu');
+  if(dd && dd.classList.contains('open') && !dd.contains(e.target)) closeMenus();
+});
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeMenus(); });
+(function(){ const y = document.getElementById('footYear'); if(y) y.textContent = new Date().getFullYear(); })();
+
+function renderHomeReviews(){
+  const box = document.getElementById('homeReviews'), list = document.getElementById('homeReviewList');
+  if(!box || !list) return;
+  const good = reviews.filter(r=>r.prod >= 4 && r.exp >= 4 && r.text).slice(0, 3);
+  if(!good.length){ box.hidden = true; list.innerHTML = ''; return; }
+  box.hidden = false;
+  list.innerHTML = good.map(r =>
+    '<div class="hr-item">' + starsHtml(r.prod) + '<p>' + escHtml(r.text) + '</p><div class="who">' + escHtml(r.name) +
+    (r.product ? ' · <span style="font-weight:500;opacity:.7">' + escHtml(r.product) + '</span>' : '') + '</div></div>').join('');
+}
+
 /* ---------------- one web address per page (helps Google) ----------------
    Must match PAGE_ROUTES in netlify/lib/seo.mjs and the [[redirects]] in netlify.toml. */
 const PAGE_ROUTES = [
@@ -1243,9 +1296,16 @@ const PAGE_ROUTES = [
   { page: "dailyquotes", path: "/sarcastic-quotes", collection: "daily" },
   { page: "military", path: "/military", collection: "military" },
   { page: "ufo", path: "/ufo", collection: "ufo" },
+  { page: "beasties", path: "/pair-o-beasties", collection: "beasties" },
   { page: "studio", path: "/design-your-own" },
   { page: "reviews", path: "/reviews" },
   { page: "contact", path: "/contact" },
+  { page: "about", path: "/about" },
+  { page: "apps", path: "/apps" },
+  { page: "delivery", path: "/delivery" },
+  { page: "returns", path: "/returns" },
+  { page: "privacy", path: "/privacy" },
+  { page: "terms", path: "/terms" },
 ];
 const PAGE_META = {
   home: ["Scottish Country Attitude | Scottish T-shirts, Hoodies, Mugs & Gifts",
@@ -1262,10 +1322,18 @@ const PAGE_META = {
     "Designs for serving and former soldiers and their families on mugs, T-shirts and hoodies, or upload your own photo. Made to order in Scotland."],
   ufo: ["UFO & UAP T-shirts, Hoodies and Mugs | Scottish Country Attitude",
     "Flying saucers, strange lights and UAP designs on T-shirts, hoodies, caps, mugs and bags for sky watchers. Made to order in Scotland."],
+  beasties: ["Pair o' Beasties T-shirts, Mugs & Gifts | Scottish Country Attitude",
+    "The Pair o' Beasties characters, cartoon animals in tartan bunnets with Scottish attitude, on T-shirts, hoodies, mugs, caps and bags. Made to order in Scotland."],
   studio: ["Design Your Own T-shirt, Hoodie or Mug | Hen & Stag Dos | Scottish Country Attitude",
     "Custom T-shirts, hoodies, mugs, caps and bags for hen dos, stag dos, parties and gifts. Upload your image, approve a free proof, then pay."],
   reviews: ["Customer Reviews | Scottish Country Attitude", "What customers say about their Scottish Country Attitude orders."],
   contact: ["Contact Us | Scottish Country Attitude", "Questions, bulk orders or custom ideas? Get in touch with Scottish Country Attitude."],
+  about: ["About Us | Scottish Country Attitude", "Who's behind Scottish Country Attitude: Scottish T-shirts, hoodies, mugs and gifts, made to order in Scotland."],
+  apps: ["Apps & Games | Pair o' Beasties, Wee Cabmate | Scottish Country Attitude", "Pair o' Beasties, a Scottish memory matching game for all ages, Wee Cabmate for lorry drivers, and more apps from Scottish Country Attitude."],
+  delivery: ["Delivery | Scottish Country Attitude", "UK delivery costs and times. Free UK postage on orders of £80 or more. Every item is made to order."],
+  returns: ["Returns & Refunds | Scottish Country Attitude", "How to return an item or get a refund, including faulty items and Design Your Own orders."],
+  privacy: ["Privacy Policy | Scottish Country Attitude", "What personal information Scottish Country Attitude collects, why, and your rights."],
+  terms: ["Terms & Conditions | Scottish Country Attitude", "The terms that apply when you buy from Scottish Country Attitude."],
 };
 const routeFor = (page) => PAGE_ROUTES.find(r => r.page === page) || PAGE_ROUTES[0];
 function pageFromPath(path){
@@ -1289,7 +1357,7 @@ function showPage(page, opts){
   if(!document.getElementById('page-'+page)) page = 'home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  markMenu(page);
   window.scrollTo({top:0, behavior:'instant'});
   if(page === 'studio'){ studioInit(); }
   if(page === 'reviews'){ renderReviews(); }

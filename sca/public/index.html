@@ -33,29 +33,41 @@
 </head>
 <body>
 
-<header class="site">
+<header class="site" id="siteHeader">
   <div class="bar">
-    <div class="brand" onclick="showPage('home')">
-      <svg viewBox="0 0 40 40" fill="none"><path d="M20 4c-1.5 5-4 7-8 9 3 1 5 3 6 6-4 0-7 2-9 5 4 1 6 3 7 6 3-3 5-4 8-4s5 1 8 4c1-3 3-5 7-6-2-3-5-5-9-5 1-3 3-5 6-6-4-2-6.5-4-8-9-1 1.5-2 2.5-4 2.5s-3-1-4-2.5z" fill="#efe7d8"/></svg>
+    <a class="brand" href="/" onclick="showPage('home');return false;" aria-label="Scottish Country Attitude, home">
+      <img src="/images/emblem.webp" alt="" width="44" height="44">
       <span class="name">Scottish Country <em>Attitude</em></span>
+    </a>
+    <nav class="mainnav" id="tabs" aria-label="Main menu">
+      <button type="button" data-page="home" class="active">Home</button>
+      <div class="dd" id="shopMenu">
+        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="shopPanel" onclick="toggleShopMenu(event)">Shop <span aria-hidden="true">&#9662;</span></button>
+        <div class="dd-panel" id="shopPanel">
+          <button type="button" data-page="quotes">Country Quotes</button>
+          <button type="button" data-page="borncollection">Born Here Live Here Ride Here</button>
+          <button type="button" data-page="pets">Scottish Pets Wae Country Attitude</button>
+          <button type="button" data-page="dailyquotes">Sarcastic Quotes</button>
+          <button type="button" data-page="military">Military</button>
+          <button type="button" data-page="ufo">UFO &amp; UAP</button>
+          <button type="button" data-page="beasties">Pair o' Beasties</button>
+        </div>
+      </div>
+      <button type="button" data-page="studio">Design Your Own</button>
+      <button type="button" data-page="reviews">Reviews</button>
+      <button type="button" data-page="about">About</button>
+      <button type="button" data-page="contact">Contact</button>
+      <button type="button" class="get-app nav-only-mobile" onclick="getApp()">Get the app</button>
+    </nav>
+    <div class="bar-right">
+      <button type="button" class="cart-btn" onclick="openCart()" aria-label="Open your cart">Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="tabs" onclick="toggleMainMenu()">
+        <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      </button>
     </div>
-    <button class="cart-btn" onclick="openCart()">Cart
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
   </div>
-  <nav class="tabs" id="tabs">
-    <button data-page="home" class="active" onclick="showPage('home')">Home</button>
-    <button data-page="quotes" onclick="showPage('quotes')">Country Quotes</button>
-    <button data-page="borncollection" onclick="showPage('borncollection')">Born Here Live Here Ride Here</button>
-    <button data-page="pets" onclick="showPage('pets')">Scottish Pets Wae Country Attitude</button>
-    <button data-page="dailyquotes" onclick="showPage('dailyquotes')">Sarcastic Quotes</button>
-    <button data-page="military" onclick="showPage('military')">Military</button>
-    <button data-page="ufo" onclick="showPage('ufo')">UFO &amp; UAP</button>
-    <button data-page="studio" onclick="showPage('studio')">Design Your Own</button>
-    <button data-page="reviews" onclick="showPage('reviews')">Reviews</button>
-    <button data-page="contact" onclick="showPage('contact')">Contact</button>
-    <button class="get-app" onclick="getApp()">&#128241; Get the app</button>
-  </nav>
   <div id="adminBar">
     <div class="admin-inner">
       <span>ADMIN MODE</span>
@@ -74,53 +86,85 @@
 
   <!-- HOME -->
   <section class="page active" id="page-home">
-    <div class="hero tartan">
-      <div class="hero-inner">
+    <div class="hero2">
+      <div class="hero-copy">
+        <p class="eyebrow">Made to order in Scotland</p>
         <h1>Born here.<br>Live here.<br>Ride here.</h1>
-        <p>Sassy country attitude, stitched into every piece. Tartan-hearted apparel, made to order, printed when you order it — nothing sits on a shelf.</p>
+        <p class="lede">Scottish T-shirts, hoodies, caps, mugs and bags with real country attitude. Every piece is printed when you order it, so nothing sits on a shelf.</p>
         <div class="actions">
-          <a class="btn primary" onclick="showPage('quotes')">Shop Country Quotes</a>
-          <a class="btn ghost" onclick="showPage('studio')">Design your own</a>
-          <a class="btn ghost get-app" onclick="getApp()">&#128241; Get the app</a>
+          <a class="btn primary" href="#collections" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'});return false;">Shop the collections</a>
+          <a class="btn ghost" href="/design-your-own" onclick="showPage('studio');return false;">Design your own</a>
         </div>
+      </div>
+      <div class="hero-products" aria-hidden="true">
+        <img class="hp hp-hoodie" src="/images/hero-hoodie.webp" alt="" width="479" height="520">
+        <img class="hp hp-tee" src="/images/hero-tee.webp" alt="" width="520" height="484">
+        <img class="hp hp-mug" src="/images/hero-mug.webp" alt="" width="520" height="501">
       </div>
     </div>
 
-    <div class="section-head">
+    <ul class="trust" aria-label="Why shop with us">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Secure checkout</strong><span>Card payments by Stripe</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17.5" cy="17.5" r="1.8" fill="currentColor"/></svg><div><strong>Free UK postage</strong><span>On orders of &pound;80 or more</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 16l2-9 3 5 3-5 2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="4.5" r="1.6" fill="currentColor"/></svg><div><strong>Made to order</strong><span>Printed fresh for you in Scotland</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12l4 4v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 13 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Proof before print</strong><span>Approve your own design first</span></div></li>
+    </ul>
+
+    <div class="section-head" id="collections">
       <div>
-        <h2>Where to start</h2>
-        <p>Every collection prints on the same range: T-shirts, hoodies, caps, mugs and bags.</p>
+        <h2>Shop by collection</h2>
+        <p>Every design comes on T-shirts, hoodies, caps, mugs and bags.</p>
       </div>
     </div>
-    <div class="grid">
-      <div class="card" onclick="showPage('quotes')" style="cursor:pointer">
-        <div class="swatch img" id="card-quotes"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>Country Quotes</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">Sayings that mean something round here.</p></div>
+    <div class="grid coll-grid">
+      <a class="coll" href="/country-quotes" onclick="showPage('quotes');return false;">
+        <div class="swatch img" id="card-quotes"></div>
+        <div class="coll-body"><h3>Country Quotes</h3><p>Sayings that mean something round here.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/born-here-live-here-ride-here" onclick="showPage('borncollection');return false;">
+        <div class="swatch img" id="card-born"></div>
+        <div class="coll-body"><h3>Born Here Live Here Ride Here</h3><p>The house line for bikers. Flag-backed and proud.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/scottish-pets" onclick="showPage('pets');return false;">
+        <div class="swatch img" id="card-pets"></div>
+        <div class="coll-body"><h3>Scottish Pets Wae Country Attitude</h3><p>Sassy designs for the four-legged family. New ones added often.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/sarcastic-quotes" onclick="showPage('dailyquotes');return false;">
+        <div class="swatch img" id="card-gift"></div>
+        <div class="coll-body"><h3>Sarcastic Quotes</h3><p>Cheeky one-liners for folk with attitude.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/military" onclick="showPage('military');return false;">
+        <div class="swatch img" id="card-military"></div>
+        <div class="coll-body"><h3>Military</h3><p>For serving and former squaddies, and the families behind them.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll" href="/ufo" onclick="showPage('ufo');return false;">
+        <div class="swatch img" id="card-ufo"></div>
+        <div class="coll-body"><h3>UFO &amp; UAP</h3><p>Flying saucers and strange lights for sky watchers.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+      <a class="coll wide" href="/pair-o-beasties" onclick="showPage('beasties');return false;">
+        <div class="swatch img" id="card-beasties"></div>
+        <div class="coll-body"><span class="new-tag">New</span><h3>Pair o' Beasties</h3><p>Crabby McGregor, Wee Wullie Whale and friends, in their tartan bunnets.</p><span class="go">Shop now <span aria-hidden="true">&rarr;</span></span></div>
+      </a>
+    </div>
+
+    <div class="band-diy">
+      <div class="band-img"><img src="/images/card-studio.webp" alt="A grey T-shirt with space for your own design" width="600" height="600" loading="lazy"></div>
+      <div class="band-copy">
+        <p class="eyebrow">Hen dos, stag dos, parties and gifts</p>
+        <h2>Design your own</h2>
+        <ol class="steps3">
+          <li><strong>Tell us your idea</strong><span>Upload a photo or describe what you'd like.</span></li>
+          <li><strong>Approve your proof</strong><span>We email you a free proof on your chosen items.</span></li>
+          <li><strong>We print it</strong><span>Pay once you're happy, and it goes to print.</span></li>
+        </ol>
+        <a class="btn dark" href="/design-your-own" onclick="showPage('studio');return false;">Start your design</a>
       </div>
-      <div class="card" onclick="showPage('borncollection')" style="cursor:pointer">
-        <div class="swatch img" id="card-born"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>Born Here Live Here Ride Here</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">The house line. Flag-backed, proud.</p></div>
-      </div>
-      <div class="card" onclick="showPage('pets')" style="cursor:pointer">
-        <div class="swatch img" id="card-pets"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>Sassy Country Pets</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">New designs added often.</p></div>
-      </div>
-      <div class="card" onclick="showPage('dailyquotes')" style="cursor:pointer">
-        <div class="swatch img" id="card-gift"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>Sarcastic Quotes</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">Cheeky one-liners. "Forever in your jeans, babe."</p></div>
-      </div>
-      <div class="card" onclick="showPage('military')" style="cursor:pointer">
-        <div class="swatch img" id="card-military"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>Military</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">For serving and former squaddies. Mugs or the full set.</p></div>
-      </div>
-      <div class="card" onclick="showPage('ufo')" style="cursor:pointer">
-        <div class="swatch img" id="card-ufo"><span class="tag">Collection</span></div>
-        <div class="card-body"><h3>UFO &amp; UAP</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">For sky watchers. Flying saucers, strange lights and things that can't be explained.</p></div>
-      </div>
-      <div class="card" onclick="showPage('studio')" style="cursor:pointer">
-        <div class="swatch img" id="card-studio"><span class="tag">Your design</span></div>
-        <div class="card-body"><h3>Design Your Own</h3><p style="font-size:0.85rem;color:rgba(23,35,29,0.6)">Hen dos, stag dos, nights out, Christmas and office parties. See a proof before you pay.</p></div>
-      </div>
+    </div>
+
+    <div id="homeReviews" class="home-reviews" hidden>
+      <div class="section-head"><div><h2>What customers say</h2></div>
+        <a class="link-more" href="/reviews" onclick="showPage('reviews');return false;">Read all reviews <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="hr-list" id="homeReviewList"></div>
     </div>
   </section>
 
@@ -228,6 +272,64 @@
     </div>
     <div class="giftset giftbox" id="giftBox-ufo"></div>
     <div class="grid" id="ufoGrid"></div>
+  </section>
+
+  <!-- PAIR O' BEASTIES -->
+  <section class="page" id="page-beasties">
+    <div class="section-head" style="margin-top:26px;">
+      <div><h2>Pair o' Beasties</h2><p>Meet the beasties: cartoon animals with Scottish attitude, starting with the Scottish Sea Critters. They star in our <a href="/apps" onclick="showPage('apps');return false;" style="color:var(--rust);font-weight:600;">Pair o' Beasties game</a>, and now they're on T-shirts, hoodies, caps, mugs and bags too. Tap a beastie to see it bigger.</p></div>
+    </div>
+    <div class="critters">
+      <div class="section-head" style="margin-top:20px;"><div><p class="eyebrow">Meet the characters</p><h2>The Scottish Sea Critters</h2><p>Every one of them has their own personality, and plenty to say for themselves.</p></div></div>
+      <div class="critter-grid">
+      <figure class="critter">
+        <img src="/images/beasties/crab.webp" alt="Crabby McGregor" width="300" height="300" loading="lazy">
+        <figcaption><strong>Crabby McGregor</strong><q>Ah&#x27;m no&#x27; grumpy... that&#x27;s jist ma face!</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/octopus.webp" alt="Angus the Anxious Octopus" width="300" height="300" loading="lazy">
+        <figcaption><strong>Angus the Anxious Octopus</strong><q>Whit if everythin&#x27; goes wrang?... wait... whit if it disnae?</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/lobster.webp" alt="Lobster McTavish" width="300" height="300" loading="lazy">
+        <figcaption><strong>Lobster McTavish</strong><q>Keep yer claws up and yer spirits higher!</q><span>The gentleman of the deep and the best-dressed of the Scottish Sea Critters. Always polite, he never misses a ceilidh, and loves a good blether with his pals down by the loch and shore.</span></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/whale.webp" alt="Wee Wullie Whale" width="300" height="300" loading="lazy">
+        <figcaption><strong>Wee Wullie Whale</strong><q>Nae need tae hurry, pal. The ocean&#x27;s big enough fur aw o&#x27; us!</q><span>The gentle giant of the Scottish seas. Calm, friendly and always happy to help. While Angus worries and Crabby grumbles, Wee Wullie reminds everyone to slow down and enjoy the day.</span></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/turtle.webp" alt="Tam the Tartan Turtle" width="300" height="300" loading="lazy">
+        <figcaption><strong>Tam the Tartan Turtle</strong><q>Slow an&#x27; steady wins the ceilidh.</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/seahorse.webp" alt="Seahorse McSplash" width="300" height="300" loading="lazy">
+        <figcaption><strong>Seahorse McSplash</strong><q>Aye, ah&#x27;m Seahorse McSplash. Ah dinnae gallop, ah glide!</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/jellyfish.webp" alt="Jellyfish McJiggle" width="300" height="300" loading="lazy">
+        <figcaption><strong>Jellyfish McJiggle</strong><q>Nae rush, pal... ah&#x27;m awready driftin&#x27; in the right direction!</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/starfish.webp" alt="Stella the Saltire Starfish" width="300" height="300" loading="lazy">
+        <figcaption><strong>Stella the Saltire Starfish</strong><q>Shinin&#x27; brighter than a bonnie Scottish summer!</q></figcaption>
+      </figure>
+      <figure class="critter">
+        <img src="/images/beasties/walrus.webp" alt="Wally McWalrus" width="300" height="300" loading="lazy">
+        <figcaption><strong>Wally McWalrus</strong><q>Aye, ah&#x27;ve got big tusks... but an even bigger personality!</q></figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:40px;"><div><h2>Shop the beasties</h2><p>Pick a character, then choose your T-shirt, hoodie, cap, mug or bag.</p></div></div>
+    <div class="admin-strip">
+      <span>Admin: add a new Pair o' Beasties character</span>
+      <label class="add-btn" style="cursor:pointer;">
+        Upload design
+        <input type="file" accept="image/*" style="display:none" onchange="addDesign('beasties', event)">
+      </label>
+    </div>
+    <div class="giftset giftbox" id="giftBox-beasties"></div>
+    <div class="grid" id="beastiesGrid"></div>
   </section>
 
   <!-- STUDIO -->
@@ -360,20 +462,248 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">About us</p><h2>Scottish, made to order, with attitude</h2></div></div>
+      <p>Hi, I'm John. By day I'm a lorry driver, out on the roads of Scotland and beyond. Scottish Country Attitude is the business I've built alongside the day job.</p>
+      <p>As a proud Scotsman, I wanted a brand that felt like ours: designs with a bit of humour, a bit of attitude and a lot of Scotland in them. Something personal to me, and to plenty of other Scottish folk too. You don't have to be Scottish to wear it, mind. If you love the country life, the open road, your dog or a good cheeky one-liner, you're welcome here, wherever you are in the UK.</p>
+      <p>Every order is printed and packed by me, so when you buy from Scottish Country Attitude, you're buying from a real person, not a warehouse.</p>
+      <p>When I'm not driving or printing, I build apps too, including a tool for fellow lorry drivers and a family game. Have a look at <a href="/apps" onclick="showPage('apps');return false;">Apps &amp; Games</a>.</p>
+      <h3>How we work</h3>
+      <ul>
+        <li><strong>Made to order.</strong> Nothing is printed until it's ordered and paid for, so there's no waste and no warehouse full of stock.</li>
+        <li><strong>Our own designs.</strong> Country quotes, Scottish pets, biker, military, sarcastic and UFO designs, with new ones added often.</li>
+        <li><strong>Your own ideas.</strong> Hen dos, stag dos, parties and one-off gifts: send us your idea and approve a free proof before you pay.</li>
+        <li><strong>UK delivery.</strong> We post across the UK, with free postage on orders of &pound;80 or more.</li>
+      </ul>
+      <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+        <a class="btn dark" href="/#collections" onclick="showPage('home');setTimeout(()=>document.getElementById('collections').scrollIntoView({behavior:'smooth'}),50);return false;">Shop the collections</a>
+        <a class="btn dark" style="background:var(--rust)" href="/contact" onclick="showPage('contact');return false;">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS & GAMES -->
+  <section class="page" id="page-apps">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">Apps &amp; Games</p><h2>Apps from Scottish Country Attitude</h2><p>Made in Scotland by John, the lorry driver behind the shop.</p></div></div>
+
+      <div class="app-card" id="pair-o-beasties">
+        <img src="/images/app-pair-o-beasties.webp" alt="Pair o' Beasties app icon" width="120" height="120" loading="lazy">
+        <div>
+          <h3>Pair o' Beasties</h3>
+          <p class="tagline">A memory matching game with a Scottish twist</p>
+          <span class="chip">Ages 3 and up</span><span class="chip">No adverts</span><span class="chip">No in-app purchases</span><span class="chip soon">Coming soon to Google Play</span>
+          <p>Turn over the cards and find the pairs, from Highland coos and puffins to creatures of the deep and the planets of the solar system. Each match adds a fact to the player's Fact Book, and a rare golden Nessie card hides in the Highlands.</p>
+          <h4 style="margin:14px 0 4px;">For parents</h4>
+          <ul>
+            <li>Three versions in one app: <strong>Wee Ones</strong> (calm, no timer), <strong>Family</strong> (count your moves, or two players taking turns on one phone) and <strong>Grown-ups</strong> (beat the clock).</li>
+            <li>A one-off price with <strong>no adverts and no in-app purchases</strong>, so there's nothing for children to buy by accident.</li>
+            <li><strong>No accounts and no personal information collected.</strong> Progress is saved on the device only.</li>
+            <li>The one link out of the game (to this website) sits behind a grown-ups' check, so children can't wander off.</li>
+          </ul>
+          <p>Like the characters? The beasties are on T-shirts, hoodies, mugs and more in our <a href="/pair-o-beasties" onclick="showPage('beasties');return false;">Pair o' Beasties collection</a>.</p>
+          <p class="hint">If you're under 16, please ask a parent or guardian before buying any app.</p>
+        </div>
+      </div>
+
+      <div class="app-card" id="wee-cabmate">
+        <img src="/images/app-wee-cabmate.webp" alt="Wee Cabmate app icon" width="120" height="120" loading="lazy">
+        <div>
+          <h3>Wee Cabmate</h3>
+          <p class="tagline">The lorry driver's daily companion</p>
+          <span class="chip">For HGV drivers</span><span class="chip">Android</span><span class="chip soon">In testing on Google Play</span>
+          <p>Built by a working Class 1 ADR driver to sit alongside the tachograph: a drive and break timer that starts and stops on its own, low-bridge warnings using your vehicle height, truck parking, daily checks, a shift diary, ADR guidance and expiry reminders for your licence, CPC, digi card and ADR or PDP cards.</p>
+          <p class="hint">Wee Cabmate is a helper, not a replacement for your tachograph or your own judgement on the road. <a href="/wee-cabmate-privacy/">Privacy policy</a> · <a href="/wee-cabmate-terms/">Terms of use</a></p>
+        </div>
+      </div>
+
+      <div class="app-card" id="cabmate-development-coach">
+        <img src="/images/app-cabmate-coach.svg" alt="Cabmate Development Coach icon" width="120" height="120" loading="lazy">
+        <div>
+          <h3>Cabmate Development Coach</h3>
+          <p class="tagline">Driver training and development records for haulage firms</p>
+          <span class="chip">For transport companies</span><span class="chip">Web, Android and tablet</span><span class="chip soon">Coming soon</span>
+          <p>For transport managers and driver trainers: training schedules, CPC, ADR and PDP refreshers, driving assessments, licence checks and driver development records, kept private to each company.</p>
+          <p class="hint">Interested for your company? <a href="/contact" onclick="showPage('contact');return false;">Get in touch</a>.</p>
+        </div>
+      </div>
+
+      <div class="app-card" id="ufo-watch">
+        <img src="/images/app-ufo-watch.webp" alt="UFO Watch app icon" width="120" height="120" loading="lazy">
+        <div>
+          <h3>UFO Watch</h3>
+          <p class="tagline">Sightings from around the world, every day</p>
+          <span class="chip">Android</span><span class="chip soon">Coming soon to Google Play</span>
+          <p>For sky watchers: UFO and UAP sightings from the UK and around the world, by region, with a solar system page and more. And if you're a believer, have a look at our <a href="/ufo" onclick="showPage('ufo');return false;">UFO &amp; UAP T-shirts and mugs</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="page" id="page-delivery">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">Help</p><h2>Delivery</h2></div></div>
+      <p>We deliver to addresses in the <strong>United Kingdom only</strong> for now.</p>
+      <h3>Postage costs</h3>
+      <table>
+        <tr><th>Your order</th><th>Postage</th></tr>
+        <tr><td>Orders of &pound;80 or more</td><td><strong>Free</strong></td></tr>
+        <tr><td>Mugs, caps, T-shirts and bags (1 or 2 items)</td><td>&pound;4.95</td></tr>
+        <tr><td>Any order with a hoodie, or 3 or more items</td><td>&pound;6.95</td></tr>
+      </table>
+      <p>Free local collection may also be offered at checkout if you live near us. The postage for your order is shown in your basket before you pay.</p>
+      <h3>How long it takes</h3>
+      <p>Everything is <strong>made to order</strong>: we print your item after your payment clears, so it isn't sitting on a shelf ready to go.</p>
+      <ul>
+        <li><strong>Please allow 7 to 10 working days</strong> from your order to delivery. Each item is printed with care, so we don't rush it.</li>
+        <li><strong>Design Your Own:</strong> the 7 to 10 working days start once you've approved your proof and paid.</li>
+      </ul>
+      <p>Busy times such as the run-up to Christmas can take a little longer. If your order hasn't arrived within 10 working days, please <a href="/contact" onclick="showPage('contact');return false;">contact us</a> and we'll track it down.</p>
+      <h3>Wrong address?</h3>
+      <p>Please check your delivery address at checkout. If you spot a mistake, contact us as soon as possible: we can change it if your order hasn't been posted yet.</p>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+  <section class="page" id="page-returns">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">Help</p><h2>Returns &amp; refunds</h2><p class="updated">Last updated: 2 December 2026</p></div></div>
+      <div class="note-box">Something wrong with your order? <a href="/contact" onclick="showPage('contact');return false;">Contact us</a> within 30 days of delivery with your order details and a photo, and we'll put it right.</div>
+      <h3>Faulty, damaged or wrong items</h3>
+      <p>If your item arrives damaged, misprinted, faulty or isn't what you ordered, contact us within 30 days of delivery. We'll send you a replacement free of charge and cover the cost of sending the faulty one back. If we can't replace it, or within 30 days you'd rather have your money back, we'll refund you instead. This doesn't affect your legal rights under the Consumer Rights Act 2015.</p>
+      <h3>Changed your mind? (our own designs)</h3>
+      <p>For items with our own designs, from our shop collections, you have the right to cancel within <strong>14 days</strong> of receiving your order, without giving a reason.</p>
+      <ul>
+        <li>Tell us within 14 days of delivery (by email or the contact form) that you want to cancel.</li>
+        <li>Send the items back within 14 days of telling us, unworn, unwashed and unused. You pay the cost of returning them.</li>
+        <li>We'll refund the price of the items and the standard postage you paid, within 14 days of getting them back.</li>
+        <li>If an item comes back worn, washed or damaged, we may reduce the refund to reflect that.</li>
+      </ul>
+      <h3>Design Your Own and personalised items</h3>
+      <p>Items made to your own design, with your own photo, words or names, are personalised just for you. Because of this, they <strong>can't be returned if you change your mind</strong>. That's why we send you a proof to approve before anything is printed, so please check spelling, names and dates carefully. This doesn't affect your rights if a personalised item arrives faulty or doesn't match the proof you approved.</p>
+      <h3>How refunds are paid</h3>
+      <p>Refunds go back to the card you paid with, through Stripe. They usually show on your statement within 5 to 10 working days of us issuing them.</p>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="page" id="page-privacy">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">About</p><h2>Privacy policy</h2><p class="updated">Last updated: 2 December 2026</p></div></div>
+      <p>This policy explains what personal information Scottish Country Attitude collects when you use this website, why, and what your rights are. We keep it to what we need to make and deliver your order.</p>
+      <h3>Who we are</h3>
+      <p>Scottish Country Attitude is run by John Carroll, a sole trader trading as Scottish Country Attitude, 6 Bankton Drive, Livingston, EH54 9EH. We're the "data controller" for your information. Contact: <a href="mailto:scottishcountryattitude@outlook.com">scottishcountryattitude@outlook.com</a>.</p>
+      <h3>What we collect and why</h3>
+      <table>
+        <tr><th>When</th><th>What</th><th>Why</th></tr>
+        <tr><td>You place an order</td><td>Name, email, phone, delivery address, what you ordered</td><td>To make, post and support your order (contract)</td></tr>
+        <tr><td>You pay</td><td>Card details go straight to Stripe. We never see or store your card number.</td><td>To take payment (contract)</td></tr>
+        <tr><td>Design Your Own</td><td>Your name, email, phone, your idea and any image you upload</td><td>To make your proof and your order (contract)</td></tr>
+        <tr><td>You send a message</td><td>Name, email, phone (optional), your message</td><td>To reply to you (legitimate interests)</td></tr>
+        <tr><td>You leave a review</td><td>The name you give, your ratings and review. These are shown publicly.</td><td>To show other customers what you thought (consent)</td></tr>
+        <tr><td>You choose local collection</td><td>Your postcode</td><td>To check you're within collection distance</td></tr>
+      </table>
+      <p>We don't sell your information, and we don't use it for advertising. We only email you about your order or your message, unless you ask us for more.</p>
+      <h3>Who we share it with</h3>
+      <p>We use a few trusted services to run the shop. They only use your information to provide their service to us:</p>
+      <ul>
+        <li><strong>Stripe</strong>: card payments and receipts.</li>
+        <li><strong>Netlify</strong>: hosts this website and stores orders, designs, reviews and messages.</li>
+        <li><strong>Resend</strong>: sends our emails, such as proofs and payment links.</li>
+        <li><strong>Postcodes.io</strong>: looks up a postcode to check collection distance.</li>
+        <li><strong>Google Fonts</strong>: provides the lettering on this website, so your browser connects to Google to load it.</li>
+        <li><strong>The postal or courier service</strong> that delivers your order: your name and delivery address.</li>
+      </ul>
+      <p>Some of these services are based outside the UK. Where they are, they protect your information with safeguards approved under UK data protection law.</p>
+      <h3>Cookies and storage on your device</h3>
+      <p>We don't use advertising or tracking cookies. The website saves a few things in your own browser so it works properly: your basket, a copy of the shop so it opens quickly, and whether you've closed the "install the app" message. Stripe sets its own cookies on its payment page to keep payments secure.</p>
+      <h3>How long we keep it</h3>
+      <ul>
+        <li>Order and payment records: 6 years, because the law requires us to keep business records.</li>
+        <li>Design Your Own images and proofs: 12 months after your order, so we can reprint if there's a problem, then they're deleted. You can ask us to delete them sooner. We'll never use your design or photo in our shop, or sell it to anyone else, unless you've given us clear permission first.</li>
+        <li>Messages: up to 2 years. Reviews: until you ask us to remove them.</li>
+      </ul>
+      <h3>Your rights</h3>
+      <p>You can ask us for a copy of your information, to correct it, to delete it, or to stop using it, and you can withdraw your consent for a review at any time. Email us and we'll reply within one month. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+      <h3>Our apps</h3>
+      <p>Our apps have their own privacy policies, linked from the <a href="/apps" onclick="showPage('apps');return false;">Apps &amp; Games</a> page.</p>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="page" id="page-terms">
+    <div class="info">
+      <div class="section-head"><div><p class="eyebrow">About</p><h2>Terms &amp; conditions</h2><p class="updated">Last updated: 2 December 2026</p></div></div>
+      <p>These terms apply when you buy from scottishcountryattitude.co.uk. Please read them before you order.</p>
+      <h3>1. Who we are</h3>
+      <p>Scottish Country Attitude is run by John Carroll, a sole trader trading as Scottish Country Attitude, 6 Bankton Drive, Livingston, EH54 9EH. Email: <a href="mailto:scottishcountryattitude@outlook.com">scottishcountryattitude@outlook.com</a>. Complaints: <a href="mailto:scottishcountryattitude@gmail.com">scottishcountryattitude@gmail.com</a>.</p>
+      <h3>2. Your order</h3>
+      <p>When you pay, you're making an offer to buy. Our contract with you starts when your payment is taken and we email you to confirm it. If we can't make your order, for example because of a problem with the design, we'll tell you and refund you in full.</p>
+      <h3>3. Prices and payment</h3>
+      <p>Prices are in pounds sterling. We are not VAT registered, so no VAT is charged. Postage is added at checkout as shown on our <a href="/delivery" onclick="showPage('delivery');return false;">Delivery</a> page. Payments are taken securely by Stripe.</p>
+      <h3>4. Made to order</h3>
+      <p>Every item is printed after you order. Colours on screen can look a little different from the printed item, and sizes may vary slightly between garments. Mock-ups on the website show roughly how your item will look.</p>
+      <h3>5. Design Your Own</h3>
+      <ul>
+        <li>We email you a watermarked proof. Nothing is printed until you approve it and pay.</li>
+        <li>Please check your proof carefully. We print what you approve.</li>
+        <li>You must own, or have permission to use, any image or words you send us. Please don't send official logos, badges or other people's brands or artwork.</li>
+        <li>We can refuse any design we think is offensive or might break the law, and we'll refund anything you've already paid for it.</li>
+      </ul>
+      <h3>6. Delivery, returns and refunds</h3>
+      <p>See our <a href="/delivery" onclick="showPage('delivery');return false;">Delivery</a> and <a href="/returns" onclick="showPage('returns');return false;">Returns &amp; refunds</a> pages. Nothing in these terms affects your legal rights as a consumer.</p>
+      <h3>7. Our designs</h3>
+      <p>The designs on this website belong to Scottish Country Attitude. Please don't copy or reuse them without our permission.</p>
+      <h3>8. Our responsibility to you</h3>
+      <p>We're responsible for loss or damage you suffer that's a foreseeable result of us breaking these terms or not taking reasonable care. We're not responsible for losses that weren't foreseeable, or for business losses. Nothing here limits our responsibility where it would be unlawful to do so.</p>
+      <h3>9. If there's a problem</h3>
+      <p>Please contact us first, and we'll do our best to sort it out. These terms are governed by Scots law. If you live elsewhere in the UK, you can also bring a claim in the courts where you live.</p>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <nav class="foot-links" aria-label="Shop pages">
-    <a href="/country-quotes" onclick="showPage('quotes');return false;">Country Quotes</a> ·
-    <a href="/born-here-live-here-ride-here" onclick="showPage('borncollection');return false;">Born Here Live Here Ride Here</a> ·
-    <a href="/scottish-pets" onclick="showPage('pets');return false;">Scottish Pets</a> ·
-    <a href="/sarcastic-quotes" onclick="showPage('dailyquotes');return false;">Sarcastic Quotes</a> ·
-    <a href="/military" onclick="showPage('military');return false;">Military</a> ·
-    <a href="/ufo" onclick="showPage('ufo');return false;">UFO &amp; UAP</a> ·
-    <a href="/design-your-own" onclick="showPage('studio');return false;">Design Your Own</a> ·
-    <a href="/reviews" onclick="showPage('reviews');return false;">Reviews</a>
-  </nav>
-  Scottish Country Attitude — made to order, printed after payment clears. <a href="/contact" onclick="showPage('contact');return false;">Contact</a> · <a href="#" id="adminLink" onclick="adminLogin();return false;">Admin</a></footer>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/" onclick="showPage('home');return false;"><img src="/images/emblem.webp" alt="" width="40" height="40"><span class="name">Scottish Country <em>Attitude</em></span></a>
+      <p>Scottish T-shirts, hoodies, caps, mugs and bags, made to order and printed once your payment clears. UK delivery only.</p>
+    </div>
+    <nav class="foot-links" aria-label="Shop pages">
+      <h4>Shop</h4>
+      <a href="/country-quotes" onclick="showPage('quotes');return false;">Country Quotes</a>
+      <a href="/born-here-live-here-ride-here" onclick="showPage('borncollection');return false;">Born Here Live Here Ride Here</a>
+      <a href="/scottish-pets" onclick="showPage('pets');return false;">Scottish Pets</a>
+      <a href="/sarcastic-quotes" onclick="showPage('dailyquotes');return false;">Sarcastic Quotes</a>
+      <a href="/military" onclick="showPage('military');return false;">Military</a>
+      <a href="/ufo" onclick="showPage('ufo');return false;">UFO &amp; UAP</a>
+      <a href="/pair-o-beasties" onclick="showPage('beasties');return false;">Pair o' Beasties</a>
+      <a href="/design-your-own" onclick="showPage('studio');return false;">Design Your Own</a>
+    </nav>
+    <nav class="foot-links" aria-label="Help">
+      <h4>Help</h4>
+      <a href="/delivery" onclick="showPage('delivery');return false;">Delivery</a>
+      <a href="/returns" onclick="showPage('returns');return false;">Returns &amp; refunds</a>
+      <a href="/contact" onclick="showPage('contact');return false;">Contact us</a>
+      <a href="/reviews" onclick="showPage('reviews');return false;">Reviews</a>
+      <a href="#" onclick="getApp();return false;">Get the app</a>
+    </nav>
+    <nav class="foot-links" aria-label="About">
+      <h4>About</h4>
+      <a href="/about" onclick="showPage('about');return false;">About us</a>
+      <a href="/apps" onclick="showPage('apps');return false;">Apps &amp; Games</a>
+      <a href="/privacy" onclick="showPage('privacy');return false;">Privacy</a>
+      <a href="/terms" onclick="showPage('terms');return false;">Terms &amp; conditions</a>
+    </nav>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; <span id="footYear">2026</span> Scottish Country Attitude. Secure payments by Stripe.</span>
+    <a href="#" id="adminLink" onclick="adminLogin();return false;">Admin</a>
+  </div>
+</footer>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>

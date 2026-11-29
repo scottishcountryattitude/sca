@@ -1,9 +1,10 @@
 /* Scottish Country Attitude service worker.
    Bump VERSION whenever you change any file so installed apps pick it up. */
-const VERSION = 'sca-v12';
+const VERSION = 'sca-v14';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
-  'images/born.webp', 'images/pets.webp', 'images/quotes.webp', 'images/emblem.webp', 'images/ufo-card.svg',
+  'images/born.webp', 'images/pets.webp', 'images/quotes.webp', 'images/emblem.webp', 'images/ufo-card.svg', 'images/hero-hoodie.webp', 'images/hero-tee.webp', 'images/hero-mug.webp',
+  'images/card-sarcastic.svg', 'images/card-military.svg', 'images/card-studio.webp', 'images/card-beasties.webp',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'pwa.js', 'mockup.js'
 ];
 
