@@ -1,4 +1,4 @@
-import { shopStore, getCatalog, getPrices, getReviews, normalizeGiftSets, DEFAULT_PRICES, json, cleanText, isAdmin, adminConfigured, parseImageDataUrl, COLLECTIONS, shopSettings } from "../lib/shop.mjs";
+import { shopStore, getCatalog, getPrices, getReviews, normalizeGiftSets, DEFAULT_PRICES, json, cleanText, isAdmin, adminConfigured, parseImageDataUrl, COLLECTIONS, shopSettings, isBuiltInDesign } from "../lib/shop.mjs";
 import { listRequests, getRequest, saveRequest, refreshPaid, note, emailProof, priceRequest, proofUrls, STATUS_LABEL, itemText } from "../lib/requests.mjs";
 import { emailConfigured } from "../lib/email.mjs";
 import { randomBytes } from "node:crypto";
@@ -110,8 +110,10 @@ export default async (req) => {
     if (!COLLECTIONS.includes(b.collection)) return json({ error: "Bad collection" }, 400);
     const catalog = await getCatalog(store);
     catalog[b.collection] = (catalog[b.collection] || []).filter((p) => p.id !== b.id);
+    // A design that came with the website stays deleted (otherwise it would come back from designs.mjs).
+    if (isBuiltInDesign(b.id)) catalog.hiddenBuiltIns = [...new Set([...(catalog.hiddenBuiltIns || []), b.id])];
     await store.setJSON("catalog", catalog);
-    if (/^[a-zA-Z0-9_-]{6,64}$/.test(String(b.id))) await store.delete(`img/${b.id}`);
+    if (!isBuiltInDesign(b.id) && /^[a-zA-Z0-9_-]{6,64}$/.test(String(b.id))) await store.delete(`img/${b.id}`);
     return json({ ok: true });
   }
 

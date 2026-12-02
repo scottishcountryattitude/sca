@@ -1,5 +1,7 @@
 [build]
   publish = "public"
+  # makes a copy of the page for each web address, with its own title for Google (scripts/prerender.mjs)
+  command = "node scripts/prerender.mjs"
   functions = "netlify/functions"
 
 [build.environment]
@@ -53,6 +55,16 @@
   status = 200
 
 [[redirects]]
+  from = "/scottish-outdoors"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pair-o-beasties"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/design-your-own"
   to = "/index.html"
   status = 200
@@ -67,3 +79,33 @@
   to = "/index.html"
   status = 200
 
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/apps"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/delivery"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/returns"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200

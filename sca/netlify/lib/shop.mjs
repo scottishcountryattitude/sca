@@ -2,6 +2,7 @@
 // Everything that decides what a customer pays lives here, on the server.
 import { getStore } from "@netlify/blobs";
 import { timingSafeEqual, randomBytes } from "node:crypto";
+import { BUILT_IN_DESIGNS } from "./designs.mjs";
 
 /* ================= EDIT THESE ================= */
 export const POSTAGE = {
@@ -18,17 +19,25 @@ export const BAG_CUSTOM_CHARGE = 3.0;
 export const STUDIO_OTHER_PRICE = 24.99; // custom bag / cowboy hat in Design Your Own
 /* ============================================== */
 
+// The designs that come with the website (pictures in public/images/designs) are listed in designs.mjs.
+// Designs the owner uploads in Admin are saved on the server and shown first.
+const builtIn = (k) => structuredClone(BUILT_IN_DESIGNS[k] || []);
 export const DEFAULT_CATALOG = {
-  quotes: [],
-  daily: [],
-  military: [],
-  ufo: [],
-  born: [{ id: "b5", name: "Ride Here Bag", price: 15.99, color: "var(--moss)" }],
+  quotes: builtIn("quotes"),
+  daily: builtIn("daily"),
+  military: builtIn("military"),
+  ufo: builtIn("ufo"),
+  outdoors: builtIn("outdoors"),
+  beasties: builtIn("beasties"),
+  born: [{ id: "b5", name: "Ride Here Bag", price: 15.99, color: "var(--moss)" }, ...builtIn("born")],
   pets: [
     { id: "p1", name: "Sassy Scottie", price: 18.99, color: "var(--heather)" },
     { id: "p2", name: "Highland Coo Pup", price: 18.99, color: "var(--moss)" },
+    ...builtIn("pets"),
   ],
 };
+const BUILT_IN_IDS = new Set(Object.values(BUILT_IN_DESIGNS).flat().map((d) => d.id));
+export const isBuiltInDesign = (id) => BUILT_IN_IDS.has(id);
 
 export const MUG_SIZES = ["Standard (11oz)", "Large (15oz)"];
 export const CLOTHING_SIZES = ["Small", "Medium", "Large", "X-Large", "2X-Large"];
@@ -37,8 +46,8 @@ export const COLOURS = ["White", "Grey", "Navy", "Black"];
    A gift set is a list of pieces (2 to 5 of: mug, bag, cap, tee, hoodie), all in one design from one page.
    The list below is the standard list; the owner can change it from Admin > "Edit gift sets"
    and the changed list is saved on the server. Names are always built from the pieces. */
-export const COLLECTIONS = ["quotes", "born", "pets", "daily", "military", "ufo"];
-export const GIFT_COLLECTIONS = ["quotes", "born", "pets", "daily", "military", "ufo"];
+export const COLLECTIONS = ["quotes", "born", "pets", "daily", "military", "ufo", "outdoors", "beasties"];
+export const GIFT_COLLECTIONS = ["quotes", "born", "pets", "daily", "military", "ufo", "outdoors", "beasties"];
 export const GIFT_PIECES = ["mug", "bag", "cap", "tee", "hoodie"]; // this is also the order names are written in
 const GIFT_NAME_LABEL = { mug: "Mug", bag: "Bag", cap: "Cap", tee: "T-shirt", hoodie: "Hoodie" };
 export function giftSetName(pieces) {
@@ -71,8 +80,21 @@ const LABEL = { mug: "Mug", cap: "Cap", tee: "T-Shirt", hoodie: "Hoodie" };
 export const shopStore = () => getStore({ name: "shop", consistency: "strong" });
 
 export async function getCatalog(store = shopStore()) {
-  const c = await store.get("catalog", { type: "json" });
-  return { ...structuredClone(DEFAULT_CATALOG), ...(c || {}) };
+  const c = (await store.get("catalog", { type: "json" })) || {};
+  return mergeCatalog(c);
+}
+// The saved list for each page, plus any built-in designs it doesn't have yet (new ones added to the
+// website show up straight away), minus built-in designs the owner has deleted (kept in hiddenBuiltIns).
+export function mergeCatalog(c = {}) {
+  const hidden = new Set(Array.isArray(c.hiddenBuiltIns) ? c.hiddenBuiltIns : []);
+  const out = { hiddenBuiltIns: [...hidden] };
+  for (const k of COLLECTIONS) {
+    const saved = Array.isArray(c[k]) ? c[k] : null;
+    if (!saved) { out[k] = structuredClone(DEFAULT_CATALOG[k] || []).filter((d) => !hidden.has(d.id)); continue; }
+    const have = new Set(saved.map((d) => d.id));
+    out[k] = [...saved, ...builtIn(k).filter((d) => !have.has(d.id) && !hidden.has(d.id))];
+  }
+  return out;
 }
 export async function getPrices(store = shopStore()) {
   const p = await store.get("prices", { type: "json" });

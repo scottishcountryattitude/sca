@@ -83,3 +83,13 @@ SETTING UP RESEND (one-off, about 15 minutes)
   3. Resend shows some DNS records. In Cloudflare > DNS, add each one exactly as shown (Proxy: DNS only).
   4. Back in Resend press Verify. When it says Verified, go to API keys > Create API key (Sending access).
   5. Copy the key into Netlify as RESEND_API_KEY (mark it secret), then Deploys > Trigger deploy.
+
+
+NEW LOOK (December 2026)
+  - New home page: products up front, trust badges, collection cards, Design Your Own steps, and the best
+    reviews (4 stars and up) shown automatically once customers leave some.
+  - Short menu with a "Shop" dropdown on computers, and a Menu button on phones.
+  - New pages, each with its own address: /about, /apps, /delivery, /returns, /privacy, /terms
+    (in public/index.html; addresses listed in public/app.js, netlify/lib/seo.mjs and netlify.toml).
+  - If you change postage or the free-postage limit, also change the Delivery page and the home page badge.
+  - Home page product pictures are in public/images (hero-hoodie, hero-tee, hero-mug).
