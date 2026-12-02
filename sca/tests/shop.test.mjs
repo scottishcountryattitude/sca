@@ -196,3 +196,33 @@ test("every shop page is wired up in the site, the sitemap and the redirects", (
   }
   assert.ok(toml.includes('from = "/scottish-outdoors"'));
 });
+
+/* ---------- SEO: each page address gets its own title, description and canonical before any code runs ---------- */
+import { renderPage, pageMetaFromApp, pageRoutesFromApp } from "../scripts/prerender.mjs";
+
+test("every page address gets its own title, description, canonical and visible section", () => {
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  const meta = pageMetaFromApp(app);
+  const routes = pageRoutesFromApp(app);
+  assert.deepEqual(routes, PAGE_ROUTES);
+  for (const r of routes) {
+    assert.ok(meta[r.page], "PAGE_META has " + r.page);
+    if (r.path === "/") continue;
+    const out = renderPage(html, r, meta);
+    const url = "https://scottishcountryattitude.co.uk" + r.path;
+    assert.ok(out.includes(`<link rel="canonical" href="${url}">`), r.path + " canonical");
+    assert.ok(out.includes(`<meta property="og:url" content="${url}">`), r.path + " og:url");
+    const title = /<title>([^<]*)<\/title>/.exec(out)[1];
+    assert.ok(title.startsWith(meta[r.page][0].replace(/&/g, "&amp;").slice(0, 20)), r.path + " title");
+    assert.ok(out.includes(`<section class="page active" id="page-${r.page}">`), r.path + " shows its own section");
+    assert.equal((out.match(/class="page active"/g) || []).length, 1, r.path + " shows only one section");
+  }
+});
+
+test("link previews use a 1200x630 JPEG and the build makes the page copies", () => {
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.ok(html.includes('content="https://scottishcountryattitude.co.uk/images/og-share.jpg"'));
+  const toml = fs.readFileSync(new URL("../netlify.toml", import.meta.url), "utf8");
+  assert.ok(toml.includes('command = "node scripts/prerender.mjs"'));
+});

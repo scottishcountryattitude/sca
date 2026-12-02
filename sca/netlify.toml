@@ -1,5 +1,7 @@
 [build]
   publish = "public"
+  # makes a copy of the page for each web address, with its own title for Google (scripts/prerender.mjs)
+  command = "node scripts/prerender.mjs"
   functions = "netlify/functions"
 
 [build.environment]

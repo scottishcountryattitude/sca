@@ -1,6 +1,6 @@
 /* Scottish Country Attitude service worker.
    Bump VERSION whenever you change any file so installed apps pick it up. */
-const VERSION = 'sca-v15';
+const VERSION = 'sca-v16';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'images/born.webp', 'images/pets.webp', 'images/quotes.webp', 'images/emblem.webp', 'images/ufo-card.svg', 'images/hero-hoodie.webp', 'images/hero-tee.webp', 'images/hero-mug.webp',

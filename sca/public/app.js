@@ -1347,6 +1347,54 @@ function pageFromPath(path){
   return r ? r.page : null;
 }
 function setMeta(sel, attr, val){ const el = document.querySelector(sel); if(el) el.setAttribute(attr, val); }
+
+/* Product details for Google (structured data): on each shop page, every design is listed as a product
+   with its "from" price, UK postage and the returns policy, so it can show in Google with a price.
+   Postage and returns must match the Delivery and Returns pages. */
+const SITE_URL = 'https://scottishcountryattitude.co.uk';
+const LD_SHIPPING = {"@type":"OfferShippingDetails",
+  "shippingRate":{"@type":"MonetaryAmount","value":4.95,"currency":"GBP"},
+  "shippingDestination":{"@type":"DefinedRegion","addressCountry":"GB"},
+  "deliveryTime":{"@type":"ShippingDeliveryTime",
+    "handlingTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"},
+    "transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":5,"unitCode":"DAY"}}};
+const LD_RETURNS = {"@type":"MerchantReturnPolicy","applicableCountry":"GB",
+  "returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,
+  "returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees"};
+function pageStructuredData(page){
+  const r = routeFor(page);
+  if(!r.collection) return null;
+  const items = (catalogs[r.collection] || []).filter(d => d.img && d.price > 0);
+  if(!items.length) return null;
+  const abs = u => /^https?:/.test(u) ? u : SITE_URL + u;
+  return {"@context":"https://schema.org","@type":"ItemList",
+    "name": (PAGE_META[page] || PAGE_META.home)[0].split(' | ')[0],
+    "url": SITE_URL + r.path,
+    "itemListElement": items.map((d, i) => {
+      const url = SITE_URL + r.path + '?design=' + encodeURIComponent(d.id);
+      return {"@type":"ListItem","position":i+1,"item":{"@type":"Product",
+        "name": d.name, "image": abs(d.img), "url": url,
+        "description": (d.desc ? d.desc.replace(/[.!?]?\s*$/, '. ') + 'Printed on' : d.name + ' printed on') + ' T-shirts, hoodies, mugs, caps and bags. Made to order in Scotland.',
+        "brand":{"@type":"Brand","name":"Scottish Country Attitude"},
+        "offers":{"@type":"Offer","url":url,"price":Number(d.price).toFixed(2),"priceCurrency":"GBP",
+          "availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition",
+          "shippingDetails":LD_SHIPPING,"hasMerchantReturnPolicy":LD_RETURNS}}};
+    })};
+}
+function applyStructuredData(page){
+  const old = document.getElementById('ld-page');
+  if(old) old.remove();
+  const data = pageStructuredData(page);
+  if(!data) return;
+  const s = document.createElement('script');
+  s.type = 'application/ld+json'; s.id = 'ld-page';
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+}
+function currentPage(){
+  const s = document.querySelector('section.page.active');
+  return s ? s.id.replace('page-','') : 'home';
+}
 function applyPageMeta(page){
   const [title, desc] = PAGE_META[page] || PAGE_META.home;
   const url = 'https://scottishcountryattitude.co.uk' + routeFor(page).path;
@@ -1356,6 +1404,7 @@ function applyPageMeta(page){
   setMeta('meta[property="og:description"]', 'content', desc);
   setMeta('meta[property="og:url"]', 'content', url);
   setMeta('link[rel="canonical"]', 'href', url);
+  applyStructuredData(page);
 }
 
 function showPage(page, opts){
@@ -1419,6 +1468,7 @@ async function loadShop(){
     try{ localStorage.setItem('sca_shop_cache', JSON.stringify(data)); }catch(e){}
   }catch(e){ /* offline or not set up yet: keep what is already showing */ }
   renderGrids(); renderGiftSets(); renderReviews();
+  applyStructuredData(currentPage());
   renderDeliveryChoice('cartDelivery','cart'); updateCartUI(); renderContact();
   if(document.getElementById('page-studio').classList.contains('active')) studioInit();
   if(typeof openPendingDesign === 'function') openPendingDesign();
