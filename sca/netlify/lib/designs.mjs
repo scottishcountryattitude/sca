@@ -136,4 +136,15 @@ export const BUILT_IN_DESIGNS = {
     {"id": "sca-when-it-rains-hikers", "name": "When It Rains Hikers", "desc": "Two hikers trudging through the Highland rain: \"When it rains it pours\".", "price": 18.99, "img": "/images/designs/outdoors/when-it-rains-hikers.webp"},
     {"id": "sca-keep-it-wild-keep-it-scottish", "name": "Keep It Wild, Keep It Scottish", "desc": "Sketch of a stag in a cowboy hat and tartan neckerchief: \"Keep it wild, keep it Scottish\".", "price": 18.99, "img": "/images/designs/outdoors/keep-it-wild-keep-it-scottish.webp"},
   ],
+  beasties: [
+    {"id": "sca-crabby-mcgregor", "name": "Crabby McGregor", "desc": "Grumpy cartoon crab in a tartan bunnet with saltire claws: \"Ah'm no' grumpy... that's jist ma face!\"", "price": 18.99, "img": "/images/designs/beasties/crabby-mcgregor.webp"},
+    {"id": "sca-angus-the-anxious-octopus", "name": "Angus the Anxious Octopus", "desc": "Worried purple octopus in a tartan bunnet and scarf: \"Whit if everythin' goes wrang?... wait... whit if it disnae?\"", "price": 18.99, "img": "/images/designs/beasties/angus-the-anxious-octopus.webp"},
+    {"id": "sca-lobster-mctavish", "name": "Lobster McTavish", "desc": "Cheery lobster in a tartan waistcoat and bunnet: \"Keep yer claws up and yer spirits higher!\"", "price": 18.99, "img": "/images/designs/beasties/lobster-mctavish.webp"},
+    {"id": "sca-wee-wullie-whale", "name": "Wee Wullie Whale", "desc": "Smiling blue whale in a tartan bunnet and scarf: \"Nae need tae hurry, pal. The ocean's big enough fur aw o' us!\"", "price": 18.99, "img": "/images/designs/beasties/wee-wullie-whale.webp"},
+    {"id": "sca-tam-the-tartan-turtle", "name": "Tam the Tartan Turtle", "desc": "Happy turtle with a tartan shell and saltire flippers: \"Slow an' steady wins the ceilidh.\"", "price": 18.99, "img": "/images/designs/beasties/tam-the-tartan-turtle.webp"},
+    {"id": "sca-seahorse-mcsplash", "name": "Seahorse McSplash", "desc": "Golden seahorse in a tartan bunnet with a saltire fin: \"Ah dinnae gallop, ah glide!\"", "price": 18.99, "img": "/images/designs/beasties/seahorse-mcsplash.webp"},
+    {"id": "sca-jellyfish-mcjiggle", "name": "Jellyfish McJiggle", "desc": "Smiling blue jellyfish with tartan tentacles: \"Nae rush, pal... ah'm awready driftin' in the right direction!\"", "price": 18.99, "img": "/images/designs/beasties/jellyfish-mcjiggle.webp"},
+    {"id": "sca-stella-the-saltire-starfish", "name": "Stella the Saltire Starfish", "desc": "Bright orange starfish in a tartan bunnet and saltire arms: \"Shinin' brighter than a bonnie Scottish summer!\"", "price": 18.99, "img": "/images/designs/beasties/stella-the-saltire-starfish.webp"},
+    {"id": "sca-wally-mcwalrus", "name": "Wally McWalrus", "desc": "Big-tusked walrus in a tartan scarf and bunnet: \"Aye, ah've got big tusks... but an even bigger personality!\"", "price": 18.99, "img": "/images/designs/beasties/wally-mcwalrus.webp"},
+  ],
 };
