@@ -292,7 +292,7 @@ body:not(.is-admin) .del-btn,
 body:not(.is-admin) .admin-strip,
 body:not(.is-admin) .rev-del,
 body:not(.is-admin) #editPricesBtn{display:none !important;}
-#adminLink{color:inherit; opacity:0.45; font-size:0.85em;}
+#adminLink{color:inherit; opacity:0.8; text-decoration:underline;}
 
 /* the owner's "Edit item prices" button sits on the dark header, so it needs light text */
 .admin-edit-btn{background:none; color:var(--oat); border:1px solid var(--oat); margin-right:8px; font-size:0.8rem; padding:8px 12px;}
