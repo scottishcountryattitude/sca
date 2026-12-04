@@ -124,7 +124,10 @@ function onImageClick(id){
       <option value="cap">Cap — £${prices.cap.toFixed(2)}</option>
       <option value="tee">T-Shirt — plain £${prices.teePlain.toFixed(2)} / imaged £${prices.teeImaged.toFixed(2)}</option>
       <option value="hoodie">Hoodie — plain £${prices.hoodiePlain.toFixed(2)} / imaged £${prices.hoodieImaged.toFixed(2)}</option>
-    </select>`;
+      ${(catalogs.beasties||[]).some(p=>p.id===id) ? `<option disabled>Picture book — coming soon</option>
+      <option disabled>Teddy — coming soon</option>` : ''}
+    </select>
+    ${(catalogs.beasties||[]).some(p=>p.id===id) ? `<div style="font-size:0.76rem;margin-top:6px;color:rgba(23,35,29,0.68);">Books and teddies are coming soon.</div>` : ''}`;
 }
 
 function onTypeChosen(id, type){
