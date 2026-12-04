@@ -75,6 +75,12 @@ async function savePricePanel(){
   }catch(e){ alert(e.message || 'Prices could not be saved.'); }
 }
 
+/* the lowest price a design can be bought for (cheapest item with the print on it),
+   so the "from" price on each design matches the real prices set in "Edit item prices" */
+function designFromPrice(){
+  return Math.min(prices.mugSmall, prices.cap, prices.teeImaged, prices.hoodieImaged);
+}
+
 /* alt text read by Google and screen readers: the design name, plus its description if there is one */
 function designAlt(p){ return p.desc ? p.name + ' – ' + p.desc : p.name; }
 function productCard(p, collectionKey){
@@ -93,7 +99,7 @@ function productCard(p, collectionKey){
     <div class="card-body">
       <h3>${escHtml(p.name)}</h3>
       ${p.desc ? `<p class="card-desc">${escHtml(p.desc)}</p>` : ''}
-      <span class="price">from £${p.price.toFixed(2)}</span>
+      <span class="price">from £${designFromPrice().toFixed(2)}</span>
       <button class="add-btn order-btn" onclick="onImageClick('${safeId}')">Order this design</button>
       <div class="order-flow" id="flow-${safeId}" data-base="${p.price}" data-name="${safeName}" data-img="${safeImg}"></div>
     </div>
@@ -290,7 +296,7 @@ function openLightbox(key, id){
   document.getElementById('lbImg').alt = designAlt(d);
   document.getElementById('lbName').textContent = d.name;
   document.getElementById('lbDesc').textContent = d.desc || '';
-  document.getElementById('lbPrice').textContent = 'from £' + d.price.toFixed(2);
+  document.getElementById('lbPrice').textContent = 'from £' + designFromPrice().toFixed(2);
   const btn = document.getElementById('lbOrder');
   btn.style.display = '';
   btn.onclick = ()=>{ closeLightbox(); onImageClick(id); const f = document.getElementById('flow-'+id); if(f) f.scrollIntoView({behavior:'smooth', block:'center'}); };
