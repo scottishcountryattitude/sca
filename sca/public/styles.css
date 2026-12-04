@@ -572,7 +572,7 @@ mark.todo{background:#fff3a8; color:#5a4500; padding:0 4px; border-radius:3px; f
 
 /* ---------- Pair o' Beasties: the characters ---------- */
 .critter-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px;}
-.critter{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column;}
+.critter{cursor:pointer; transition:transform .15s, box-shadow .15s; margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column;}
 .critter img{width:100%; height:auto; aspect-ratio:1; object-fit:contain; background:var(--oat); padding:14px;}
 .critter figcaption{padding:14px 16px 18px; display:flex; flex-direction:column; gap:8px;}
 .critter strong{font-family:'Fraunces',serif; font-size:1.1rem;}
@@ -581,3 +581,7 @@ mark.todo{background:#fff3a8; color:#5a4500; padding:0 4px; border-radius:3px; f
 @media (max-width: 600px){ .critter-grid{grid-template-columns:repeat(2,1fr); gap:12px;} .critter figcaption{padding:10px 12px 14px;} .critter strong{font-size:0.98rem;} .critter q{font-size:0.86rem;} .critter span{display:none;} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .critter{background:#1b231c;} :root:not([data-theme="light"]) .critter q{color:#8fb8ff;} :root:not([data-theme="light"]) .critter span{color:rgba(239,231,216,0.7);} }
 @media (min-width: 900px){ .critter-grid{grid-template-columns:repeat(3,1fr);} }
+
+.critter:hover,.critter:focus-visible{transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.12);}
+.critter-order{margin-top:auto; width:100%; padding:10px;}
+.critter figcaption{flex:1;}

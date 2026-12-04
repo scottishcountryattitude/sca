@@ -1533,3 +1533,28 @@ openPendingDesign();
   }
   if(q.has('paid') || q.has('cancelled')) history.replaceState(null, '', location.pathname);
 })();
+
+/* ---------------- Sea Critters cards: tap to see bigger and order ---------------- */
+function openCritter(name){
+  const want = (name||'').trim().toLowerCase();
+  const d = (catalogs.beasties||[]).find(p => (p.name||'').trim().toLowerCase() === want);
+  if(d && d.img){ openLightbox('beasties', d.id); return; }
+  const grid = document.getElementById('beastiesGrid');
+  if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.addEventListener('click', e=>{
+  const fig = e.target.closest && e.target.closest('.critter[data-critter]');
+  if(!fig) return;
+  const name = fig.getAttribute('data-critter');
+  if(e.target.closest('.critter-order')){
+    const d = (catalogs.beasties||[]).find(p => (p.name||'').trim().toLowerCase() === name.trim().toLowerCase());
+    if(d){ onImageClick(d.id); const f = document.getElementById('flow-'+d.id.replace(/'/g,'')); if(f) f.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  }
+  openCritter(name);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const fig = e.target.closest && e.target.closest('.critter[data-critter]');
+  if(!fig || e.target !== fig) return;
+  e.preventDefault(); openCritter(fig.getAttribute('data-critter'));
+});
