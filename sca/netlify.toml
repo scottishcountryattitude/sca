@@ -16,6 +16,13 @@
   [headers.values]
     Cache-Control = "no-cache"
 
+# Pictures: let browsers keep them for a week, so return visitors don't download them again
+# (saves Netlify bandwidth credits). If you replace a picture, give the new one a new file name.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 [[headers]]
   for = "/*"
   [headers.values]
