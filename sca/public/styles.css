@@ -539,6 +539,9 @@ footer.site-foot{margin-top:70px; background:var(--night); color:var(--oat); pad
 .chip.soon{background:rgba(161,61,44,0.12); color:var(--rust);}
 .book-card img{border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15);}
 .book-card .book-buy{display:inline-block; margin-top:4px; text-decoration:none;}
+.app-card.book-more{grid-template-columns:1fr;}
+.book-more ul{columns:2; column-gap:28px; padding-left:1.2em;}
+@media (max-width: 600px){ .book-more ul{columns:1;} }
 @media (max-width: 600px){ .app-card{grid-template-columns:1fr;} .app-card img{width:96px; height:96px; border-radius:20px;} }
 
 /* dark mode for the new parts */
