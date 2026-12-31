@@ -91,6 +91,11 @@
   status = 200
 
 [[redirects]]
+  from = "/cartoons"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/delivery"
   to = "/index.html"
   status = 200

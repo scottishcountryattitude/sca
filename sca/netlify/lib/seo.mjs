@@ -21,6 +21,7 @@ export const PAGE_ROUTES = [
   { page: "contact", path: "/contact" },
   { page: "about", path: "/about" },
   { page: "apps", path: "/apps" },
+  { page: "cartoons", path: "/cartoons" },
   { page: "delivery", path: "/delivery" },
   { page: "returns", path: "/returns" },
   { page: "privacy", path: "/privacy" },
