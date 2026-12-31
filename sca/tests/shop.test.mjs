@@ -226,3 +226,13 @@ test("link previews use a 1200x630 JPEG and the build makes the page copies", ()
   const toml = fs.readFileSync(new URL("../netlify.toml", import.meta.url), "utf8");
   assert.ok(toml.includes('command = "node scripts/prerender.mjs"'));
 });
+
+test("cartoons page: the clip and every picture exist, and videos are never kept by the service worker", () => {
+  const pub = new URL("../public/", import.meta.url);
+  const html = fs.readFileSync(new URL("index.html", pub), "utf8");
+  const sec = html.split('id="page-cartoons"')[1].split("</section>")[0];
+  const files = [...sec.matchAll(/(?:src|poster)="\/([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(files.length >= 6);
+  for (const f of files) assert.ok(fs.existsSync(new URL(f, pub)), f + " exists");
+  assert.ok(fs.readFileSync(new URL("sw.js", pub), "utf8").includes("endsWith('.mp4')) return"));
+});

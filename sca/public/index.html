@@ -62,6 +62,7 @@
         </div>
       </div>
       <button type="button" data-page="studio">Design Your Own</button>
+      <button type="button" data-page="cartoons">Cartoons</button>
       <button type="button" data-page="reviews">Reviews</button>
       <button type="button" data-page="about">About</button>
       <button type="button" data-page="contact">Contact</button>
@@ -357,6 +358,7 @@
         <span class="chip">Ages 3 to 7</span><span class="chip">Out now on Amazon</span>
         <p>When the big Sea Critters' Ceilidh comes round, a very worried octopus finds out his eight arms make him the best one-octopus band under the sea.</p>
         <a class="add-btn book-buy" href="https://www.amazon.co.uk/dp/B0HW2RWGNN" target="_blank" rel="noopener">Buy on Amazon</a>
+        <a class="link-more toon-link" href="/cartoons" onclick="showPage('cartoons');return false;">Watch the clip <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="app-card book-card">
@@ -629,6 +631,44 @@
     </div>
   </section>
 
+  <!-- CARTOONS -->
+  <section class="page" id="page-cartoons">
+    <div class="section-head"><div><p class="eyebrow">Scottish Sea Critters</p><h2>Cartoons</h2><p>Angus, Crabby, Wally and the gang are coming to life. Watch the clip, then find the full story in the book.</p></div></div>
+
+    <div class="toon-feature">
+      <!-- To play this from YouTube instead, put the video's ID in data-youtube (the bit after watch?v= or /shorts/) -->
+      <div class="toon tall" data-youtube="" data-title="Angus and the Sea Critters' Ceilidh" data-poster="/images/cartoons/angus-advert.webp">
+        <video controls playsinline preload="none" poster="/images/cartoons/angus-advert.webp" width="540" height="960" aria-label="Clip from the cartoon of Angus and the Sea Critters' Ceilidh. All the words are on screen.">
+          <source src="/video/angus-advert.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="toon-copy">
+        <span class="new-tag">New</span>
+        <h3>Angus and the Sea Critters' Ceilidh</h3>
+        <p class="tagline">Meet Angus. He worries about EVERYTHING.</p>
+        <p>So when Crabby McGregor turns up with an invitation to the big ceilidh, will a very worried octopus be brave enough to go?</p>
+        <p class="hint">24 seconds, with music. All the words are on the screen.</p>
+        <div class="toon-buy">
+          <p><strong>For grown-ups:</strong> the picture book is out now, for ages 3 to 7.</p>
+          <a class="add-btn book-buy" href="https://www.amazon.co.uk/dp/B0HW2RWGNN" target="_blank" rel="noopener">See the book on Amazon</a>
+          <a class="link-more" href="/pair-o-beasties" onclick="showPage('beasties');return false;">Critter T-shirts and mugs <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><div><h2>Pictures from the cartoon</h2></div></div>
+    <div class="toon-stills">
+      <figure><img src="/images/cartoons/ceilidh-invitation.webp" alt="Crabby McGregor holds up a poster for the Sea Critters' Ceilidh while Angus looks worried" width="960" height="540" loading="lazy"><figcaption>Crabby brings the invitation</figcaption></figure>
+      <figure><img src="/images/cartoons/seaweed-hall-door.webp" alt="Wally McWalrus holds the door of Seaweed Hall open for Angus and Jellyfish McJiggle" width="960" height="540" loading="lazy"><figcaption>Wally opens the door of Seaweed Hall</figcaption></figure>
+      <figure><img src="/images/cartoons/lobster-mctavish.webp" alt="Lobster McTavish on stage with a fiddle, an accordion, a drum and bagpipes" width="960" height="540" loading="lazy"><figcaption>Lobster McTavish has lost his band</figcaption></figure>
+      <figure><img src="/images/cartoons/stella-on-the-steps.webp" alt="Stella the Saltire Starfish smiles at Angus from the top of the stage steps" width="960" height="540" loading="lazy"><figcaption>Stella has a kind word for Angus</figcaption></figure>
+    </div>
+
+    <div class="section-head"><div><h2>More cartoons on the way</h2><p>Wee Wullie Whale and Tam the Tartan Turtle are next in line, as their books are finished.</p></div>
+      <a class="link-more" href="/pair-o-beasties" onclick="showPage('beasties');return false;">Meet all the critters <span aria-hidden="true">&rarr;</span></a></div>
+    <p class="hint">Story, characters and pictures &copy; 2026 John Carroll.</p>
+  </section>
+
   <!-- DELIVERY -->
   <section class="page" id="page-delivery">
     <div class="info">
@@ -679,7 +719,7 @@
   <!-- PRIVACY -->
   <section class="page" id="page-privacy">
     <div class="info">
-      <div class="section-head"><div><p class="eyebrow">About</p><h2>Privacy policy</h2><p class="updated">Last updated: 2 December 2026</p></div></div>
+      <div class="section-head"><div><p class="eyebrow">About</p><h2>Privacy policy</h2><p class="updated">Last updated: 31 December 2026</p></div></div>
       <p>This policy explains what personal information Scottish Country Attitude collects when you use this website, why, and what your rights are. We keep it to what we need to make and deliver your order.</p>
       <h3>Who we are</h3>
       <p>Scottish Country Attitude is run by John Carroll, a sole trader trading as Scottish Country Attitude, 6 Bankton Drive, Livingston, EH54 9EH. We're the "data controller" for your information. Contact: <a href="mailto:scottishcountryattitude@outlook.com">scottishcountryattitude@outlook.com</a>.</p>
@@ -702,6 +742,7 @@
         <li><strong>Resend</strong>: sends our emails, such as proofs and payment links.</li>
         <li><strong>Postcodes.io</strong>: looks up a postcode to check collection distance.</li>
         <li><strong>Google Fonts</strong>: provides the lettering on this website, so your browser connects to Google to load it.</li>
+        <li><strong>YouTube</strong>: if a clip on our Cartoons page is on YouTube, your browser connects to YouTube only when you press play.</li>
         <li><strong>The postal or courier service</strong> that delivers your order: your name and delivery address.</li>
       </ul>
       <p>Some of these services are based outside the UK. Where they are, they protect your information with safeguards approved under UK data protection law.</p>
@@ -783,6 +824,7 @@
       <h4>About</h4>
       <a href="/about" onclick="showPage('about');return false;">About us</a>
       <a href="/apps" onclick="showPage('apps');return false;">Apps &amp; Games</a>
+      <a href="/cartoons" onclick="showPage('cartoons');return false;">Cartoons</a>
       <a href="/privacy" onclick="showPage('privacy');return false;">Privacy</a>
       <a href="/terms" onclick="showPage('terms');return false;">Terms &amp; conditions</a>
     </nav>

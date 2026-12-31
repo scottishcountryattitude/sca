@@ -1,6 +1,6 @@
 /* Scottish Country Attitude service worker.
    Bump VERSION whenever you change any file so installed apps pick it up. */
-const VERSION = 'sca-v20';
+const VERSION = 'sca-v21';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'images/born.webp', 'images/pets.webp', 'images/quotes.webp', 'images/emblem.webp', 'images/ufo-card.svg', 'images/hero-hoodie.webp', 'images/hero-tee.webp', 'images/hero-mug.webp',
@@ -27,6 +27,9 @@ self.addEventListener('fetch', e => {
 
   // Never cache payment or API traffic (needed once the backend / Stripe exists)
   if (url.pathname.startsWith('/api/') || url.hostname.endsWith('stripe.com')) return;
+
+  // Videos stream straight from the website: too big to keep on people's phones
+  if (url.pathname.endsWith('.mp4')) return;
 
   // Page loads: network first, fall back to the cached shell when offline
   if (req.mode === 'navigate') {

@@ -1314,6 +1314,7 @@ const PAGE_ROUTES = [
   { page: "contact", path: "/contact" },
   { page: "about", path: "/about" },
   { page: "apps", path: "/apps" },
+  { page: "cartoons", path: "/cartoons" },
   { page: "delivery", path: "/delivery" },
   { page: "returns", path: "/returns" },
   { page: "privacy", path: "/privacy" },
@@ -1344,6 +1345,7 @@ const PAGE_META = {
   contact: ["Contact Us | Scottish Country Attitude", "Questions, bulk orders or custom ideas? Get in touch with Scottish Country Attitude."],
   about: ["About Us | Scottish Country Attitude", "Who's behind Scottish Country Attitude: Scottish T-shirts, hoodies, mugs and gifts, made to order in Scotland."],
   apps: ["Apps & Games | Pair o' Beasties, Wee Cabmate | Scottish Country Attitude", "Pair o' Beasties, a Scottish memory matching game for all ages, Wee Cabmate for lorry drivers, and more apps from Scottish Country Attitude."],
+  cartoons: ["Scottish Sea Critters Cartoons | Scottish Country Attitude", "Watch Angus the Anxious Octopus and the Scottish Sea Critters come to life in a cartoon clip from the picture book by John Carroll."],
   delivery: ["Delivery | Scottish Country Attitude", "UK delivery costs and times. Free UK postage on orders of £80 or more. Every item is made to order."],
   returns: ["Returns & Refunds | Scottish Country Attitude", "How to return an item or get a refund, including faulty items and Design Your Own orders."],
   privacy: ["Privacy Policy | Scottish Country Attitude", "What personal information Scottish Country Attitude collects, why, and your rights."],
@@ -1416,7 +1418,37 @@ function applyPageMeta(page){
   applyStructuredData(page);
 }
 
+/* ---------------- Cartoons page ----------------
+   A clip plays from this website, or from YouTube if its data-youtube has a video ID.
+   Nothing is loaded from YouTube until someone presses play. */
+function setUpCartoons(){
+  document.querySelectorAll('.toon[data-youtube]').forEach(box=>{
+    const id = box.dataset.youtube.trim();
+    if(!/^[\w-]{11}$/.test(id)) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'toon-play';
+    btn.setAttribute('aria-label', 'Play: ' + box.dataset.title);
+    btn.style.backgroundImage = 'url("' + box.dataset.poster + '")';
+    btn.innerHTML = '<span aria-hidden="true">&#9654;</span>';
+    btn.addEventListener('click', ()=>{
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = box.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(f);
+    });
+    box.replaceChildren(btn);
+  });
+}
+/* stop a clip when the visitor moves to another page */
+function stopCartoons(){
+  document.querySelectorAll('.toon video').forEach(v=>v.pause());
+  if(document.querySelector('.toon iframe')) setUpCartoons();
+}
+setUpCartoons();
+
 function showPage(page, opts){
+  if(page !== 'cartoons') stopCartoons();
   if(!document.getElementById('page-'+page)) page = 'home';
   document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
